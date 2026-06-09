@@ -251,6 +251,8 @@ THE SOFTWARE.
     <dependency>
       <groupId>org.codehaus.groovy</groupId>
       <artifactId>groovy-all</artifactId>
+      <!-- Groovy 3.x publishes groovy-all as a POM aggregating the individual modules -->
+      <type>pom</type>
     </dependency>
     <dependency>
       <!-- Groovy shell uses this, but it doesn't declare the dependency -->
@@ -369,9 +371,9 @@ THE SOFTWARE.
           <artifactId>commons-jexl</artifactId>
         </exclusion>
         <exclusion>
-          <!-- we bundle groovy-all -->
+          <!-- we bundle groovy-all (managed to Groovy 3.x via the BOM) -->
           <groupId>org.codehaus.groovy</groupId>
-          <artifactId>groovy</artifactId>
+          <artifactId>groovy-all</artifactId>
         </exclusion>
         <exclusion>
           <groupId>org.jvnet.hudson</groupId>
